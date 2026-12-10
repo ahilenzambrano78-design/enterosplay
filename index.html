@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>EnterosPlay – Juegos de números enteros</title>
+<meta name="claude:search" content="Plataforma de juegos educativos para practicar números enteros (suma, resta, multiplicación, división y operaciones combinadas) con tres niveles, registro de nombre y ranking de mejores puntajes. Estilo similar a Educaplay. Incluye una sección sobre el creador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f8ec;--card:#fff;--tx:#1d2b12;--mut:#5b6b4c;--g:#5fa31a;--g2:#3f7a0c;--lime:#bff17a;--ok:#2e9e3f;--bad:#d6402f;--bd:#d9e4c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a09;--card:#192712;--tx:#eaf3dc;--mut:#a3b88c;--g:#5fa31a;--g2:#2f5e0a;--bd:#2c4220}}
+:root[data-theme="dark"]{--bg:#0f1a09;--card:#192712;--tx:#eaf3dc;--mut:#a3b88c;--g:#5fa31a;--g2:#2f5e0a;--bd:#2c4220}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;font-size:17px;line-height:1.45}
+header{background:var(--g);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 20px}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-right:auto}
+nav a{color:#fff;font-weight:800;text-decoration:none;padding:6px 4px;margin:0 8px;border-bottom:3px solid transparent}
+nav a.on,nav a:hover{border-color:#fff}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:30px;margin:0 0 6px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 20px}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:22px}
+input{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);min-width:0}
+input:focus,button:focus-visible,select:focus{outline:3px solid var(--lime);outline-offset:1px}
+select{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;background:var(--g);color:#fff}
+button.alt{background:var(--lime);color:#274a05}
+.lv{display:flex;gap:6px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.lv button{background:var(--card);color:var(--tx);border:2px solid var(--bd)}
+.lv button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.gcard{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:16px;text-align:center;cursor:pointer;color:var(--tx);font-weight:400}
+.gcard:hover{border-color:var(--g);transform:translateY(-3px)}
+.ico{width:110px;height:110px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,var(--g),var(--g2))}
+.gcard b{display:block;font-size:19px}
+.gcard small{color:var(--mut)}
+.best{display:inline-block;margin-top:8px;background:var(--lime);color:#274a05;border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px}
+.panel{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:22px;max-width:640px;margin:0 auto}
+.hud{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.bar{height:10px;border-radius:9px;background:var(--bd);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.q{font-size:clamp(28px,7vw,44px);font-weight:800;text-align:center;margin:14px 0 22px;letter-spacing:1px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts button{font-size:26px;padding:16px;background:var(--bg);color:var(--tx);border:3px solid var(--bd)}
+.opts button:hover:not(:disabled){border-color:var(--g)}
+.opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.pond{background:linear-gradient(#7ec8e3,#3f8fb0);border-radius:16px;padding:16px;text-align:center}
+.pond .opts{grid-template-columns:repeat(3,1fr)}
+.pond button{border-radius:50%;aspect-ratio:1.3;background:#4f9a1e;color:#fff;border:4px solid #2f6a0c;font-size:24px}
+.frog{font-size:48px;transition:transform .3s}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vf button{font-size:24px;padding:18px}
+.typed{display:flex;gap:10px;justify-content:center}
+.typed input{font-size:26px;width:150px;text-align:center}
+.fb{margin-top:18px;padding:14px;border-radius:14px;font-weight:700;display:none}
+.fb.show{display:block}
+.fb.good{background:#dff5e1;color:#14532d}
+.fb.bad{background:#fde3df;color:#7f1d12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb.good{background:#1e4d27;color:#d6f5dc}:root:not([data-theme="light"]) .fb.bad{background:#5a1f17;color:#fddad5}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.gcard:hover{transform:none}}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--bd)}
+.fil{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.big{font-size:54px;font-weight:800;text-align:center;margin:6px 0}
+.me{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.av{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;display:grid;place-items:center;font-size:48px;font-weight:800;border:5px solid var(--lime);flex:none}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tags span{background:var(--lime);color:#274a05;border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">enterosplay</div>
+  <nav>
+    <a href="#juegos" id="n-juegos">Tipos de juegos</a>
+    <a href="#ranking" id="n-ranking">Ranking</a>
+    <a href="#creador" id="n-creador">Sobre mí</a>
+  </nav>
+</header>
+<main id="app"></main>
+
+<script>
+// ✏️ CAMBIA AQUÍ TUS DATOS
+const CREADOR = {nombre:"Bryan Reascos", rol:"Desarrollador · Proyecto de grado", curso:"3ro de Bachillerato"};
+
+const GAMES=[
+ {id:"quiz",n:"Quiz de Signos",e:"🚀",d:"Elige la respuesta correcta"},
+ {id:"vf",n:"Sí o No",e:"✅",d:"¿El resultado es correcto?"},
+ {id:"rana",n:"Rana Saltarina",e:"🐸",d:"Salta al nenúfar correcto"},
+ {id:"esc",n:"Adivinanza",e:"❓",d:"Escribe el resultado"}
+];
+const LV=[["Fácil","Suma y resta"],["Medio","Multiplicación y división"],["Difícil","Operaciones combinadas"]];
+const TOTAL=10, LIVES=3;
+const $=s=>document.querySelector(s), app=$("#app");
+let name="", lvl=0, G=null;
+
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+name=ld("ep_name","");
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[r(0,a.length-1)];
+const m=n=>n<0?"−"+(-n):String(n);
+const s=n=>n<0?"(−"+(-n)+")":String(n);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function gen(l){
+  let a=r(-9,9),b=r(-9,9),c=r(-9,9);
+  if(l===0){
+    if(Math.random()<.5) return {q:`${s(a)} + ${s(b)}`,a:a+b,why:"Signos iguales: se suman y se conserva el signo. Signos distintos: se restan los valores y se deja el signo del mayor."};
+    return {q:`${s(a)} − ${s(b)}`,a:a-b,why:"Restar es sumar el opuesto: a − b = a + (−b)."};
+  }
+  if(l===1){
+    if(Math.random()<.5) return {q:`${s(a)} × ${s(b)}`,a:a*b,why:"Signos iguales dan resultado positivo; signos distintos, negativo."};
+    if(!b)b=pick([-3,-2,2,3,4,5]);
+    return {q:`${s(a*b)} ÷ ${s(b)}`,a:a,why:"En la división rige la misma ley: signos iguales (+), signos distintos (−)."};
+  }
+  const t=r(0,3), o="Orden: paréntesis, luego × y ÷, y al final + y −.";
+  if(t===0) return {q:`${s(a)} + ${s(b)} × ${s(c)}`,a:a+b*c,why:o};
+  if(t===1) return {q:`(${s(a)} + ${s(b)}) × ${s(c)}`,a:(a+b)*c,why:o};
+  if(t===2) return {q:`${s(a)} − (${s(b)} + ${s(c)})`,a:a-(b+c),why:o};
+  return {q:`${s(a)} × ${s(b)} − ${s(c)}`,a:a*b-c,why:o};
+}
+function wrongs(ans,n){
+  const set=new Set();
+  [-ans,ans+1,ans-1,ans+2,ans-2,ans+10,ans-10].sort(()=>Math.random()-.5).forEach(x=>{if(x!==ans&&set.size<n)set.add(x)});
+  let k=3;while(set.size<n){const x=ans+k++;if(x!==ans)set.add(x)}
+  return [...set];
+}
+
+/* ---------- puntajes ---------- */
+const scores=()=>ld("ep_scores",[]);
+function best(nm,g,l){return scores().filter(x=>x.n.toLowerCase()===nm.toLowerCase()&&x.g===g&&x.l===l).reduce((a,x)=>Math.max(a,x.s),0)}
+function save(score){const a=scores();a.push({n:name,g:G.game,l:G.lvl,s:score,t:Date.now()});sv("ep_scores",a.slice(-300))}
+
+/* ---------- vistas ---------- */
+function nav(v){["juegos","ranking","creador"].forEach(x=>$("#n-"+x).classList.toggle("on",x===v))}
+function route(){
+  const h=location.hash.slice(1)||"juegos";
+  if(h==="ranking")viewRank();else if(h==="creador")viewAbout();else viewHome();
+}
+window.addEventListener("hashchange",route);
+
+function viewHome(){
+  nav("juegos");G=null;
+  app.innerHTML=`<h1>Tipos de juegos</h1>
+  <p class="sub">Practica números enteros y mejora tu puntaje.</p>
+  <div class="namebox"><label for="nm"><b>Tu nombre:</b></label>
+   <input id="nm" maxlength="20" placeholder="Escribe tu nombre" value="${esc(name)}">
+   <button id="sn" class="alt">Guardar</button><span id="nmsg" class="sub" style="margin:0"></span></div>
+  <div class="lv" role="group" aria-label="Nivel">${LV.map((x,i)=>`<button data-l="${i}" class="${i===lvl?"on":""}">${x[0]}: ${x[1]}</button>`).join("")}</div>
+  <div class="grid">${GAMES.map(g=>{const b=name?best(name,g.id,lvl):0;return `<button class="gcard" data-g="${g.id}"><div class="ico">${g.e}</div><b>${g.n}</b><small>${g.d}</small><br>${b?`<span class="best">Tu mejor: ${b}</span>`:""}</button>`}).join("")}</div>`;
+  const setName=()=>{const v=$("#nm").value.trim();if(!v){$("#nmsg").textContent="Escribe un nombre para jugar.";return false}name=v;sv("ep_name",v);$("#nmsg").textContent="¡Listo, "+v+"!";return true};
+  $("#sn").onclick=()=>{setName();viewHome();$("#nmsg").textContent="¡Nombre guardado!"};
+  $("#nm").onkeydown=e=>{if(e.key==="Enter")$("#sn").click()};
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;if($("#nm").value.trim()){name=$("#nm").value.trim();sv("ep_name",name)}viewHome()});
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{if(setName())start(b.dataset.g)});
+}
+
+function start(game){G={game,lvl,i:0,lives:LIVES,score:0,streak:0,ok:0,cur:null,lock:false};next()}
+function next(){
+  if(G.i>=TOTAL||G.lives<=0)return end();
+  G.cur=gen(G.lvl);G.lock=false;G.i++;draw();
+}
+function draw(){
+  const g=GAMES.find(x=>x.id===G.game),c=G.cur;
+  let body="";
+  if(G.game==="quiz"){
+    const o=[c.a,...wrongs(c.a,3)].sort(()=>Math.random()-.5);
+    body=`<div class="opts">${o.map(x=>`<button data-v="${x}">${m(x)}</button>`).join("")}</div>`;
+  }else if(G.game==="rana"){
+    const o=[c.a,...wrongs(c.a,2)].sort(()=>Math.random()-.5);
+    body=`<div class="pond"><div class="frog" id="frog">🐸</div><div class="opts">${o.map(x=>`<button data-v="${x}">${m(x)}</button>`).join("")}</div></div>`;
+  }else if(G.game==="vf"){
+    c.shown=Math.random()<.5?c.a:wrongs(c.a,1)[0];
+    body=`<div class="q" style="margin-top:0">= ${m(c.shown)} ?</div><div class="vf"><button data-b="1" style="background:var(--ok)">✔ Sí</button><button data-b="0" style="background:var(--bad)">✘ No</button></div>`;
+  }else{
+    body=`<div class="typed"><input id="ans" inputmode="text" autocomplete="off" placeholder="Resultado" aria-label="Resultado"><button id="go">Comprobar</button></div><p class="sub" style="margin-top:10px">Los negativos se escriben con guion: -5</p>`;
+  }
+  app.innerHTML=`<div class="panel" id="pn"><div class="hud"><span>👤 ${esc(name)} · ${g.n} · ${LV[G.lvl][0]}</span><span>❤️ ${G.lives} · ⭐ ${G.score}</span></div>
+  <div class="bar"><i style="width:${(G.i-1)/TOTAL*100}%"></i></div>
+  <div class="q">${c.q} = ?</div>${body}
+  <div class="fb" id="fb" role="status" aria-live="polite"></div><div class="center" id="nx"></div></div>`;
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>answer(+b.dataset.v===c.a,b,c.a));
+  app.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>answer((b.dataset.b==="1")===(c.shown===c.a),b,c.a));
+  if(G.game==="esc"){
+    const inp=$("#ans");inp.focus();
+    const go=()=>{const t=inp.value.trim().replace("−","-");if(!/^-?\d+$/.test(t)){inp.focus();return}answer(+t===c.a,$("#go"),c.a)};
+    $("#go").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+  }
+}
+function answer(ok,btn,ans){
+  if(G.lock)return;G.lock=true;
+  const fb=$("#fb"),c=G.cur;
+  app.querySelectorAll(".opts button,.vf button,#go,#ans").forEach(b=>b.disabled=true);
+  if(G.game==="rana"&&ok)$("#frog").style.transform="translateY(10px) scale(1.2)";
+  if(ok){
+    G.ok++;G.score+=100+10*G.streak;G.streak++;
+    if(btn.closest(".opts"))btn.classList.add("ok");
+    fb.className="fb show good";fb.textContent="✅ ¡Correcto! "+(G.streak>1?"Racha de "+G.streak+" (+"+(10*(G.streak-1))+" extra)":"+100 puntos");
+    setTimeout(next,1000);
+  }else{
+    G.lives--;G.streak=0;
+    if(btn.closest(".opts"))btn.classList.add("no");
+    app.querySelectorAll(".opts button").forEach(b=>{if(+b.dataset.v===ans)b.classList.add("ok")});
+    $("#pn").classList.add("shake");
+    fb.className="fb show bad";
+    fb.innerHTML=`❌ ¡Error! La respuesta correcta es <b>${m(ans)}</b>.<br><span style="font-weight:400">${c.why}</span>`;
+    $("#nx").innerHTML=`<br><button id="nb">${G.lives>0&&G.i<TOTAL?"Siguiente":"Ver resultado"}</button>`;
+    $("#nb").onclick=next;$("#nb").focus();
+  }
+}
+function end(){
+  const prev=best(name,G.game,G.lvl),sc=G.score;save(sc);
+  const rec=sc>prev&&sc>0,g=GAMES.find(x=>x.id===G.game);
+  app.innerHTML=`<div class="panel center"><h1>${G.lives>0?"¡Juego terminado!":"Te quedaste sin vidas"}</h1>
+  <p class="sub">${g.n} · ${LV[G.lvl][0]}</p><div class="big">${sc}</div>
+  <p>Aciertos: <b>${G.ok}/${TOTAL}</b> · Mejor puntaje de ${esc(name)}: <b>${Math.max(prev,sc)}</b></p>
+  ${rec?`<p class="best">🏆 ¡Nuevo récord personal!</p>`:""}
+  <p><button id="again">Jugar de nuevo</button> <button class="alt" id="rk">Ver ranking</button> <button class="alt" id="hm">Otros juegos</button></p></div>`;
+  const gm=G.game;
+  $("#again").onclick=()=>start(gm);$("#rk").onclick=()=>{location.hash="ranking"};$("#hm").onclick=()=>{location.hash="juegos";viewHome()};
+}
+
+function viewRank(){
+  nav("ranking");G=null;
+  app.innerHTML=`<h1>Ranking de mejores puntajes</h1><p class="sub">Guardado en este dispositivo.</p>
+  <div class="fil"><select id="rg" aria-label="Juego">${GAMES.map(g=>`<option value="${g.id}">${g.n}</option>`).join("")}</select>
+  <select id="rl" aria-label="Nivel">${LV.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select></div>
+  <div class="panel" style="margin-top:16px"><div id="tb"></div></div>
+  <p class="center" style="margin-top:18px"><button id="bk">← Volver al inicio</button></p>`;
+  const draw=()=>{
+    const g=$("#rg").value,l=+$("#rl").value,bestBy={};
+    scores().filter(x=>x.g===g&&x.l===l).forEach(x=>{const k=x.n.toLowerCase();if(!bestBy[k]||x.s>bestBy[k].s)bestBy[k]=x});
+    const rows=Object.values(bestBy).sort((a,b)=>b.s-a.s).slice(0,10);
+    $("#tb").innerHTML=rows.length?`<table><tr><th>#</th><th>Jugador</th><th>Puntaje</th></tr>${rows.map((x,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${esc(x.n)}</td><td><b>${x.s}</b></td></tr>`).join("")}</table>`:`<p class="center">Aún no hay puntajes aquí. ¡Juega y sé el primero!</p>`;
+  };
+  $("#rg").onchange=draw;$("#rl").onchange=draw;draw();
+  $("#bk").onclick=()=>{location.hash="juegos"};
+}
+
+function viewAbout(){
+  nav("creador");G=null;
+  const ini=CREADOR.nombre.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  app.innerHTML=`<h1>Sobre mí</h1><p class="sub">La persona detrás del juego</p>
+  <div class="panel"><div class="me"><div class="av" aria-hidden="true">${esc(ini)}</div>
+  <div style="flex:1;min-width:220px"><h2 style="margin:0">${esc(CREADOR.nombre)}</h2><p style="margin:2px 0;color:var(--mut);font-weight:800">${esc(CREADOR.rol)}</p>
+  <div class="tags"><span>Unidad Educativa Fiscal La Independencia</span><span>${esc(CREADOR.curso)}</span><span>Dirigido a Octavo Año, paralelo A</span></div></div></div>
+  <p>Soy Bryan, estudiante de 3ro de Bachillerato y desarrollador. Creé EnterosPlay como mi proyecto de grado, dirigido a Octavo Año, paralelo A, para que practicar la ley de signos y las operaciones combinadas sea más divertido que repetir teoría.</p>
+  <p>El proyecto nació de un diagnóstico aplicado a los veinte estudiantes de Octavo A: la mayoría falla al sumar y restar signos distintos y al resolver operaciones combinadas, y casi todos pierden interés con clases solo teóricas. Por eso cada juego te da retroalimentación inmediata y explica el error.</p></div>`;
+}
+route();
+</script>
+</body>
+</html>
